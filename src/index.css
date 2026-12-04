@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables y soporte real de accesibilidad (tamaño de texto y alto contraste) */
+:root {
+  --app-font-scale: 16px;
+}
+
+html {
+  font-size: var(--app-font-scale);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f3f7fd;
+  color: #13294b;
+  font-family: 'Plus Jakarta Sans', 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+/* Indicador de foco claro para navegación con teclado */
+*:focus-visible {
+  outline: 3px solid #2b6ce6;
+  outline-offset: 2px;
+}
+
+/* Enlace para saltar directamente al contenido principal */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: #12316b;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Modo de alto contraste funcional */
+html.high-contrast body {
+  background-color: #090d16 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast *:focus-visible {
+  outline: 3px solid #ffd60a !important;
+  outline-offset: 3px;
+}
+
+html.high-contrast .hc-surface {
+  background-color: #111827 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffd60a !important;
+  box-shadow: none !important;
+}
+
+html.high-contrast .hc-surface-soft {
+  background-color: #162033 !important;
+  color: #ffffff !important;
+  border: 2px solid #60a5fa !important;
+}
+
+html.high-contrast .hc-text-muted {
+  color: #e2e8f0 !important;
+}
+
+html.high-contrast .hc-text-primary {
+  color: #ffd60a !important;
+}
+
+html.high-contrast .hc-sidebar {
+  background: #050811 !important;
+  border-right: 2px solid #ffd60a !important;
+}
+
+html.high-contrast .hc-btn-primary {
+  background: #ffd60a !important;
+  color: #050811 !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast .hc-progress-track {
+  background-color: #334155 !important;
+  border: 1px solid #94a3b8;
+}
+
+/* Animación suave de entrada y hover para el logo DIGILETRAS, respetando reducir movimiento */
+@keyframes logoFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.logo-interactive {
+  animation: logoFadeRise 0.45s ease-out both;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.logo-interactive:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 4px 10px rgba(30, 79, 163, 0.16));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-interactive {
+    animation: none;
+    transition: none;
+  }
+  .logo-interactive:hover {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Resaltado durante la lectura en voz alta */
+.lectura-oracion { background: #e0edff; border-radius: 4px; }
+.lectura-palabra { background: #fde68a; color: #13294b; border-radius: 4px; text-decoration: underline; }
+html.high-contrast .lectura-oracion { background: #1e3a8a; }
+html.high-contrast .lectura-palabra { background: #ffd60a; color: #050811 !important; }
+html.high-contrast textarea, html.high-contrast select { background: #111827; color: #fff; }
